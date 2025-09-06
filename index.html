@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DopeFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="landing" class="landing paper">
+    <div class="container">
+      <div class="title-card card shadow-lg">
+        <h1 class="display">Welcome to DopeFlow</h1>
+        <p class="subtitle">Visualize your daily activities and their impact on your dopamine levels.</p>
+        <div class="cta-row">
+          <button id="useToolBtn" class="btn btn-primary">Launch DopeFlow</button>
+          <button id="moreInfoBtn" class="btn btn-ghost">More Info <span aria-hidden>↓</span></button>
+          <button id="waitlistBtn" class="btn btn-ghost">Sign-Up for Mobile App Waitlist</button>
+        </div>
+      </div>
+
+      <div class="preview card">
+        <h2>How it works</h2>
+        <ul>
+          <li>Add a stim → see <strong>Pleasure</strong> spike and <strong>Opponent</strong> dip (or <strong>crash</strong>) accumulate over time.</li>
+          <li><strong>Net Balance</strong> = Pleasure − Opponent. Aim to ride within the shaded homeostasis band.</li>
+          <li><strong>Delete Mode</strong> removes mis-clicked points. Export PNG/CSV anytime.</li>
+          <li>Best viewed on <strong>desktop</strong>.</li>
+        </ul>
+        <div class="pills">
+          <div class="pill"><small>Model</small><b>POS/OPP exponential decay</b></div>
+          <div class="pill"><small>Presets</small><b>Artificial vs Natural stimulants</b></div>
+          <div class="pill"><small>Tutorial</small><b><a href="https://www.youtube.com/watch?v=n2u8Z1HeKD8" target="_blank">Watch video</a></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="info paper">
+    <div class="container">
+      <div class="card">
+        <h2>Why this helps</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Track your day</h3>
+            <p>Log activities with a time. The chart simulates Pleasure (POS), Opponent (OPP), and Net to show your balance.</p>
+            <ul class="list">
+              <li><strong>Pleasure</strong>: immediate lift</li>
+              <li><strong>Opponent</strong>: after-cost dip</li>
+              <li><strong>Net</strong>: POS − OPP</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Own your data</h3>
+            <p>Everything stays in your browser. Export CSV/PNG to analyze or share.</p>
+            <ul class="list">
+              <li>PNG snapshot of the chart</li>
+              <li>CSV with timestamps and labels</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cta-row end">
+          <button class="btn btn-primary" data-launch>Launch DopeFlow</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="landing paper">
+    <div class="container">
+      <div class="card">
+        <h2>Videos that inspired DopeFlow</h2>
+        <p>A few videos that inspired the tool and give context on how dopamine affects our daily lives.</p>
+        <div id="video-list">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="books-articles" class="landing paper">
+    <div class="container">
+      <div class="card">
+        <h2>Books, Articles, and Films</h2>
+        <p>A few essential reads on the neuroscience of dopamine and other topics.</p>
+        <div id="reads-list"> 
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="our-story" class="info paper">
+    <div class="container">
+      <div class="card">
+        <h2>The Story</h2>
+        <p>
+          I started DopeFlow to better understand my own relationship with my dopamine system. After losing a life-changing scholarship and my job, I found myself trying to quit nasty vices I had picked up as a teenager. Now, at 30, I'm working on building better habits and a healthier balance. DopeFlow is the tool I built for this ongoing journey.
+        </p>
+        <div class="pills">
+          <div class="pill">
+            <small>Code</small>
+            <b><a href="#">GitHub</a></b>
+          </div>
+          <div class="pill">
+            <small>Medium Article</small>
+            <b><a href="#">21 Days of Flowing my Dope(amine)</a></b>
+          </div>
+          <div class="pill">
+            <small>Commitment</small>
+            <b><a href="#">Privacy Policy</a></b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar">
+      <button class="btn btn-primary" id="homeBtn">Home</button>
+      <div class="card">
+        <h2>DopeFlow</h2>
+        <p><strong>How to read the chart:</strong></p>
+        <ul class="howto">
+          <li><strong>Pleasure</strong> = the immediate lift from a stim.</li>
+          <li><strong>Opponent</strong> = the after-cost (dip) that follows, bigger for fast/"artificial" stims.</li>
+          <li><strong>Net Balance</strong> = Pleasure − Opponent. Aim to stay inside the shaded band.</li>
+        </ul>
+        <div class="legend-swatches">
+          <span class="sw"><span class="dot" style="background:#0b1220"></span>Net Balance</span>
+          <span class="sw"><span class="dot" style="background:#4f8ef6"></span>Pleasure</span>
+          <span class="sw"><span class="dot" style="background:#ff6b6b"></span>Opponent (shown down)</span>
+          <span class="sw"><span class="dot" style="background:rgba(79,142,246,0.12); border:1px solid rgba(0,0,0,0.08)"></span>Homeostatic zone</span>
+        </div>
+      </div>
+
+      <select id="activitySelect" aria-label="Select an activity to log" class="card">
+        <optgroup label="Art-stims (fast, high, higher after-cost)">
+          <option>Nicotine (cigarette)</option>
+          <option>Nicotine (vape)</option>
+          <option>Nicotine (pouch/Zyn)</option>
+          <option>Cannabis (vape/smoke)</option>
+          <option>Alcohol (drinks)</option>
+          <option>Porn</option>
+          <option>Social media binge</option>
+          <option>Gaming binge</option>
+          <option>Online shopping</option>
+          <option>Gambling</option>
+          <option>Junk food</option>
+          <option>Sugar binge</option>
+          <option>Notifications (doomscroll)</option>
+          <option>Negative commute</option>
+        </optgroup>
+        <optgroup label="Nat-stims (effortful, protective)">
+          <option>Gym / workout</option>
+          <option>Run / cycling</option>
+          <option>Tennis (match/training)</option>
+          <option>Stretching / mobility</option>
+          <option>Cold shower</option>
+          <option>Meditation / breathwork</option>
+          <option>Music listening</option>
+          <option>Social connection</option>
+          <option>Work/study (flow)</option>
+          <option>Sunlight / outside</option>
+          <option>Light walk</option>
+          <option>Reading</option>
+          <option>House chores</option>
+          <option>Healthy meal</option>
+          <option>Healthy snack</option>
+          <option>Coffee</option>
+          <option>Tea</option>
+          <option>Nap / sleep</option>
+          <option>Positive commute</option>
+        </optgroup>
+      </select>
+
+      <input type="time" id="timeInput" aria-label="Time of activity" class="card" />
+      <button class="card" onclick="setNow()">Now</button>
+      <button class="card" onclick="addActivity()">Add Stim</button>
+      <button class="card" id="toggleDelete" aria-pressed="false" title="When ON, click a point in ‘Your Day’ to remove it">Enable Delete Mode</button>
+      <button class="card" onclick="clearDay()">Clear Day</button>
+      <button class="card" onclick="saveCSV()">Save CSV</button>
+      <button class="card" onclick="savePNG()">Save PNG</button>
+    </aside>
+
+    <main class="main">
+      <h3>Pleasure–Opponent–Net</h3>
+      <canvas id="dopamineChart"></canvas>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+  <noscript>
+    <style>#app{display:block !important}</style>
+    <div class="noscript">JavaScript is required for the landing page. Showing the tool directly.</div>
+  </noscript>
+</body>
+</html>
