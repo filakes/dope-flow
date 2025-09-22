@@ -87,7 +87,7 @@ h2 { margin: .25rem 0 .35rem; font-size: 1.25rem; letter-spacing: .2px; }
 h3 { margin: .25rem 0 .75rem; font-size: 1.1rem; font-weight: 600; letter-spacing: .2px; color: var(--muted); }
 p { margin: .25rem 0 .5rem; color: var(--muted); line-height: 1.45; }
 
-select, input[type="time"], button.card {
+select, input[type="time"], input[type="date"], button.card {
   width: 100%; font-size: .95rem; border-radius: var(--radius);
   padding: .6rem .7rem; border: 1px solid var(--stroke);
   background: var(--panel); color: var(--text); outline: none; transition: 150ms ease;
@@ -283,4 +283,99 @@ canvas {
 .pill a:visited {
   color: #4a90e2; /* A shade of blue */
   text-decoration: none;
+}
+
+/* ---- Flow Card ---- */
+.flow-row { 
+  display: grid; gap: 1rem; 
+  grid-template-columns: 1fr 1fr; 
+  margin-top: .5rem;
+}
+.flow-col { display: flex; flex-direction: column; gap: .5rem; }
+.flow-select { width: 100%; }
+.flow-metric { 
+  display: inline-flex; align-items: baseline; gap: .35rem; 
+  font-size: 1.5rem; font-weight: 700; color: var(--text);
+}
+.flow-metric small { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.flow-note { display:block; margin-top:.35rem; color: var(--muted); }
+@media (max-width: 700px){
+  .flow-row { grid-template-columns: 1fr; }
+}
+
+/* ---- Flow (picker-free) ---- */
+.flow-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-top: .75rem; }
+@media (max-width: 700px){ .flow-grid { grid-template-columns: 1fr; } }
+.flow-sub { margin: .25rem 0 .35rem; font-size: 1rem; color: var(--muted); }
+
+.flow-chips {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem;
+}
+.flow-chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: #fff; border: 1px solid var(--stroke); border-radius: 999px;
+  padding: .4rem .7rem; font-weight: 600; color: var(--text); box-shadow: var(--shadow);
+}
+.flow-chip .badge {
+  font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .15rem .5rem;
+  background: rgba(79,142,246,0.12); border: 1px solid rgba(0,0,0,0.08);
+}
+
+.flow-list { list-style: none; padding: 0; margin: .25rem 0 0; }
+.flow-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .4rem 0; border-bottom: 1px dashed var(--stroke);
+}
+.flow-list li:last-child { border-bottom: none; }
+.flow-list .name { font-weight: 600; color: var(--text); }
+.flow-list .count { font-weight: 700; color: var(--text); }
+
+.flow-rollups { margin-top: .75rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+@media (max-width: 700px){ .flow-rollups { grid-template-columns: 1fr; } }
+.flow-rollups .roll {
+  background: #fff; border: 1px solid var(--stroke); border-radius: 12px; padding: .6rem .75rem;
+  display: flex; align-items: baseline; justify-content: space-between; box-shadow: var(--shadow);
+}
+.flow-rollups .roll .label { color: var(--muted); font-weight: 600; }
+.flow-rollups .roll .value { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+
+/* ---- Top Streak Pill ---- */
+.flow-top-pill{
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #fff; border: 1px solid var(--stroke); border-radius: 999px;
+  padding: .45rem .75rem; box-shadow: var(--shadow); margin-top: .5rem;
+}
+.flow-top-pill .label{ color: var(--muted); font-weight: 600; }
+.flow-top-pill .name{ font-weight: 800; }
+.flow-top-pill .badge{
+  font-size: .9rem; font-weight: 800; border-radius: 999px; padding: .15rem .6rem;
+  background: rgba(79,142,246,0.12); border: 1px solid rgba(0,0,0,0.08);
+}
+.flow-top-pill.is-art .badge{ background: rgba(255,107,107,0.12); }
+
+/* Make the #1 list item read like a pill too */
+.flow-list li.top{
+  background: #fff; border: 1px solid var(--stroke); border-radius: 999px;
+  padding: .45rem .65rem; box-shadow: var(--shadow); margin-bottom: .35rem;
+}
+.flow-list li.top + li{ border-top: none; } /* avoid double border above the next item */
+
+/* ---- Coming Soon Modal ---- */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(11,18,32,0.45);
+  display: none; /* toggled via .show */
+  align-items: center; justify-content: center;
+  z-index: 10000;
+  padding: 1rem;
+}
+.modal.show { display: flex; }
+.modal .modal-content {
+  width: min(90vw, 420px);
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  text-align: center;
 }

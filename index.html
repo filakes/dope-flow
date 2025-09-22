@@ -30,7 +30,7 @@
         <div class="pills">
           <div class="pill"><small>Model</small><b>POS/OPP exponential decay</b></div>
           <div class="pill"><small>Presets</small><b>Artificial vs Natural stimulants</b></div>
-          <div class="pill"><small>Tutorial</small><b><a href="https://www.youtube.com/watch?v=n2u8Z1HeKD8" target="_blank">Watch video</a></b></div>
+          <div class="pill"><small>Tutorial</small><b><a id="tutorialWatchLink" href="https://www.youtube.com/watch?v=n2u8Z1HeKD8" target="_blank">Watch video</a></b></div>
         </div>
       </div>
     </div>
@@ -98,15 +98,21 @@
         <div class="pills">
           <div class="pill">
             <small>Code</small>
-            <b><a href="#">GitHub</a></b>
+            <!-- Opens in a new tab; rel prevents the new page from accessing window.opener -->
+            <b><a href="https://github.com/filakes/dope-flow"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open DopeFlow on GitHub (opens in a new tab)">
+                  GitHub
+            </a></b>
           </div>
           <div class="pill">
             <small>Medium Article</small>
-            <b><a href="#">21 Days of Flowing my Dope(amine)</a></b>
+            <b><a id="story21Link" href="#">21 Days of Flowing my Dope(amine)</a></b>
           </div>
           <div class="pill">
             <small>Commitment</small>
-            <b><a href="#">Privacy Policy</a></b>
+            <b><a id="privacyLink" href="#">Privacy Policy</a></b>
           </div>
         </div>
       </div>
@@ -173,9 +179,11 @@
         </optgroup>
       </select>
 
+      <input type="date" id="dateInput" aria-label="Activity Date" class="card" />
       <input type="time" id="timeInput" aria-label="Time of activity" class="card" />
       <button class="card" onclick="setNow()">Now</button>
       <button class="card" onclick="addActivity()">Add Stim</button>
+      <button type="button" class="card" id="saveDayBtn" title="Write this day’s entries to local storage">Save Day</button>
       <button class="card" id="toggleDelete" aria-pressed="false" title="When ON, click a point in ‘Your Day’ to remove it">Enable Delete Mode</button>
       <button class="card" onclick="clearDay()">Clear Day</button>
       <button class="card" onclick="saveCSV()">Save CSV</button>
@@ -185,10 +193,45 @@
     <main class="main">
       <h3>Pleasure–Opponent–Net</h3>
       <canvas id="dopamineChart"></canvas>
+      <!-- Flow Streaks Card -->
+      <!-- Flow Streaks Card (picker-free) -->
+      <div id="flowCard" class="card" aria-live="polite">
+        <h2>Flow State</h2>
+        <p style="margin-top:.25rem">Consecutive-day streaks are computed automatically from your saved logs.</p>
+        <div id="flowTopPill" class="flow-top-pill" aria-live="polite"></div>
+        <!-- Chips for the currently selected day -->
+        <div id="flowTodayChips" class="flow-chips" aria-label="Stims for selected day"></div>
+        <div class="flow-grid">
+          <div>
+            <h3 class="flow-sub">Top Nat-stim streaks</h3>
+            <ol id="flowNatList" class="flow-list" aria-live="polite"></ol>
+          </div>
+          <div>
+            <h3 class="flow-sub">Top Art-stim streaks</h3>
+            <ol id="flowArtList" class="flow-list" aria-live="polite"></ol>
+          </div>
+        </div>
+
+        <div id="flowRollups" class="flow-rollups">
+          <!-- Will render: Any Nat-stim streak, Clean (no Art-stims) streak -->
+        </div>
+      </div>
+
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Coming Soon Modal -->
+  <div id="comingSoonModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="soonTitle" aria-hidden="true">
+    <div class="modal-content" role="document">
+      <h3 id="soonTitle" style="margin:0 0 .5rem;">Coming Soon!</h3>
+      <p style="margin:.25rem 0 .9rem; color:var(--muted);">
+        This feature is under construction 🚧 
+      </p>
+      <button id="soonClose" class="btn btn-primary" type="button">Okay</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 
   <noscript>
